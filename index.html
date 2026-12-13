@@ -3,28 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Samuel Morenikeji — Crypto Technical Builder in Lagos, Nigeria. Trading bots, server infrastructure and API integrations for crypto teams.">
 <link rel="icon" href="data:,">
 <title>Samuel Morenikeji — Crypto Technical Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f3; --surface:#ffffff; --surface2:#e9efe9; --ink:#101814; --muted:#5b6a60;
-  --line:#d5ddd4; --accent:#0a7a4b; --accent-ink:#ffffff; --accent-soft:#dff2e6;
-  --dark:#0c1712; --dark2:#122219; --dark-ink:#eef6f0; --dark-muted:#a9bdb0;
-  --amber:#b7791f; --amber-soft:#fdf0d3; --radius:18px;
-  --shadow:0 18px 44px rgba(16,24,20,.10);
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0b120e; --surface:#121d16; --surface2:#18261c; --ink:#edf4ee; --muted:#a7b8ab;
-    --line:#26362b; --accent:#2fbf82; --accent-ink:#06130c; --accent-soft:#173528;
-    --dark:#060d09; --dark2:#0d1a12; --amber:#e8b34b; --amber-soft:#2e2510;
-    --shadow:0 18px 44px rgba(0,0,0,.35);
-  }
+  /* Clean Consultant (light pages) */
+  --bg:#f7f5ef; --surface:#fffdf7; --surface2:#f0ead9; --ink:#10231a; --muted:#57685c;
+  --line:#e0d9c4; --accent:#1d7a4f; --accent-ink:#ffffff; --accent-soft:#e2efe3;
+  --gold:#c9a227; --gold-ink:#8a6d10;
+  /* Night Ops (hero / incident header / footer) */
+  --dark:#07120d; --dark2:#0c1e13; --dark-ink:#eef6f0; --dark-muted:#a9bdb0;
+  --mint:#5eeaa5;
+  --amber:#e8b34b; --amber-ink:#8a5f0e; --amber-soft:#fbf0d2; --radius:18px;
+  --shadow:0 18px 44px rgba(16,35,26,.09);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -52,7 +49,7 @@ header{
 .nav{display:flex;align-items:center;gap:18px;min-height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.01em;padding:8px 0;min-height:44px}
 .brand .mark{
-  width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:var(--dark);color:#5eeaa5;
+  width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:var(--ink);color:var(--mint);
   display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;
   border:1px solid var(--line);
 }
@@ -85,10 +82,10 @@ nav.main a.cta.active{background:var(--accent);border-color:var(--accent);color:
 .page{display:none}
 .page.active{display:block;animation:pagein .28s ease both}
 @keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-section{padding:72px 0}
-@media(max-width:700px){section{padding:48px 0}}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+section{padding:88px 0}
+@media(max-width:700px){section{padding:54px 0}}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--gold);display:inline-block;flex:0 0 auto}
 .lede{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:62ch}
 .btn{
   display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:16px;
@@ -105,18 +102,26 @@ section{padding:72px 0}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .arrow{font-family:"IBM Plex Mono",monospace;font-weight:600}
 
-/* ---------- hero ---------- */
-.hero{background:var(--dark);color:var(--dark-ink);padding:0;overflow:hidden;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;padding:76px 0 84px;align-items:center}
-@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px;padding:52px 0 60px}}
-.hero .eyebrow{color:#5eeaa5}.hero .eyebrow::before{background:#5eeaa5}
-.hero h1{font-size:clamp(40px,6.4vw,68px);font-weight:900}
-.hero h1 .hl{color:#5eeaa5}
+/* ---------- hero: Night Ops ---------- */
+.hero{
+  background-color:var(--dark);color:var(--dark-ink);padding:0;overflow:hidden;position:relative;
+  background-image:
+    linear-gradient(rgba(94,234,165,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(94,234,165,.05) 1px,transparent 1px);
+  background-size:46px 46px;
+}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;padding:84px 0 92px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:42px;padding:56px 0 64px}}
+.hero .eyebrow{color:var(--mint)}.hero .eyebrow::before{background:var(--mint)}
+.hero h1{font-family:"Archivo",system-ui,sans-serif;font-size:clamp(40px,6.4vw,68px);font-weight:900}
+.hero h1 .hl{color:var(--mint)}
 .hero .lede{color:var(--dark-muted);margin-top:22px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:24px;border-top:1px solid #22382a;
+.hero .btn.primary{background:var(--mint);color:var(--dark)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;padding-top:24px;border-top:1px solid #22382a;
   font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--dark-muted)}
 .hero-meta b{color:var(--dark-ink);font-weight:600}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5eeaa5;margin-right:8px;box-shadow:0 0 0 4px rgba(94,234,165,.16)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:8px;box-shadow:0 0 0 4px rgba(94,234,165,.16);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(94,234,165,.22)}50%{box-shadow:0 0 0 7px rgba(94,234,165,.05)}}
 
 /* terminal card */
 .term{background:var(--dark2);border:1px solid #274434;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
@@ -136,58 +141,54 @@ section{padding:72px 0}
 /* ---------- generic blocks ---------- */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 @media(max-width:860px){.split{grid-template-columns:1fr;gap:32px}}
-h2.title{font-size:clamp(30px,4.4vw,44px);font-weight:800;margin-bottom:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+h2.title{font-family:var(--serif);font-size:clamp(34px,4.8vw,50px);font-weight:600;letter-spacing:-.01em;margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.card h3{font-family:var(--serif);font-weight:600}
 .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
   background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 11px}
-@media(prefers-color-scheme:dark){.tag{color:#5eeaa5}}
 ul.ticks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:11px}
 ul.ticks li{padding-left:30px;position:relative;color:var(--muted)}
 ul.ticks li b{color:var(--ink)}
 ul.ticks li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;
   background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;display:grid;place-items:center}
-@media(prefers-color-scheme:dark){ul.ticks li::before{color:#5eeaa5}}
 
 /* who strip */
-.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
 @media(max-width:860px){.who{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.who{grid-template-columns:1fr}}
-.who .card{padding:24px}
-.who h3{font-size:19px;font-weight:700;margin:14px 0 8px}
+.who .card{padding:28px}
+.who h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:14px 0 8px}
 .who p{color:var(--muted);font-size:15.5px}
-.num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent)}
-@media(prefers-color-scheme:dark){.num{color:#5eeaa5}}
+.num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--gold-ink)}
 
 /* services preview rows */
-.svc-list{margin-top:40px;border-top:1px solid var(--line)}
+.svc-list{margin-top:44px;border-top:2px solid var(--gold)}
 .svc-row{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;
-  padding:26px 10px;border-bottom:1px solid var(--line);text-decoration:none;border-radius:6px}
+  padding:28px 12px;border-bottom:1px solid var(--line);text-decoration:none;border-radius:6px}
 .svc-row:hover{background:var(--surface)}
-.svc-row h3{font-size:clamp(20px,2.6vw,26px);font-weight:700}
+.svc-row h3{font-family:var(--serif);font-size:clamp(22px,2.8vw,29px);font-weight:600}
 .svc-row p{color:var(--muted);margin-top:5px;max-width:58ch;font-size:15.5px}
 .svc-row .go{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);white-space:nowrap}
-@media(prefers-color-scheme:dark){.svc-row .go{color:#5eeaa5}}
 @media(max-width:600px){.svc-row{grid-template-columns:1fr;gap:6px;padding:22px 6px}.svc-row .num{order:-1}}
 
-/* 3AM band */
-.band{background:var(--dark);color:var(--dark-ink)}
-.band .eyebrow{color:#e8b34b}.band .eyebrow::before{background:#e8b34b}
-.band h2{font-size:clamp(32px,5vw,52px);font-weight:900;max-width:16ch}
-.band h2 .hl{color:#e8b34b}
-.band .lede{color:var(--dark-muted);margin-top:20px}
-.check-mini{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid #274434;border-radius:var(--radius);overflow:hidden;background:var(--dark2)}
+/* 3AM band — light section, dark incident card */
+.band{background:var(--surface2);color:var(--ink)}
+.band .eyebrow{color:var(--amber-ink)}.band .eyebrow::before{background:var(--amber)}
+.band h2{font-family:var(--serif);font-size:clamp(36px,5.2vw,56px);font-weight:600;max-width:16ch}
+.band h2 .hl{color:var(--amber-ink);font-style:italic}
+.band .lede{color:var(--muted);margin-top:20px}
+.check-mini{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid #274434;border-radius:var(--radius);overflow:hidden;background:var(--dark);color:var(--dark-ink);box-shadow:0 24px 54px rgba(7,18,13,.22)}
 .check-mini li{display:flex;gap:16px;align-items:baseline;padding:17px 20px;border-bottom:1px solid #22382a;font-size:16px}
 .check-mini li:last-child{border-bottom:none}
 .check-mini .n{font-family:"IBM Plex Mono",monospace;color:#e8b34b;font-weight:600;font-size:13px}
 .check-mini span{color:var(--dark-muted);font-size:14.5px;display:block}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
-.step{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
-.step .big{font-family:"Archivo",sans-serif;font-size:44px;font-weight:900;color:var(--accent-soft);line-height:1;
-  -webkit-text-stroke:1.5px var(--accent);color:transparent}
-.step h3{font-size:20px;margin:16px 0 8px}
+.step{padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.step .big{font-family:var(--serif);font-size:52px;font-weight:600;line-height:1;color:var(--gold-ink)}
+.step h3{font-family:var(--serif);font-size:23px;font-weight:600;margin:16px 0 8px}
 .step p{color:var(--muted);font-size:15.5px}
 
 /* link-in-bio strip */
@@ -197,61 +198,82 @@ ul.ticks li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 .link-card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);
   border-radius:16px;padding:18px;text-decoration:none;min-height:72px}
 .link-card:hover{border-color:var(--accent)}
-.link-card .ic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--dark);color:#5eeaa5;
+.link-card .ic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--ink);color:var(--mint);
   display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:16px}
 .link-card b{display:block;line-height:1.25}
 .link-card span{font-size:13.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace;word-break:break-all}
 .link-card .go{margin-left:auto;color:var(--accent);font-family:"IBM Plex Mono",monospace;font-weight:600}
-@media(prefers-color-scheme:dark){.link-card .go{color:#5eeaa5}}
 
-/* page hero (inner pages) */
-.page-hero{padding:64px 0 8px}
-.page-hero h1{font-size:clamp(38px,6vw,60px);font-weight:900;max-width:18ch}
-.page-hero .lede{margin-top:20px}
+/* page hero (inner pages): Clean Consultant */
+.page-hero{padding:76px 0 14px}
+.page-hero h1{font-family:var(--serif);font-size:clamp(42px,6.4vw,66px);font-weight:600;letter-spacing:-.01em;max-width:18ch}
+.page-hero .lede{margin-top:22px}
 .crumb{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);margin-bottom:22px}
 .crumb a{color:var(--accent);text-decoration:none;font-weight:600}
-@media(prefers-color-scheme:dark){.crumb a{color:#5eeaa5}}
 
 /* service detail */
-.svc-detail{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;padding:44px 0;border-bottom:1px solid var(--line)}
+.svc-detail{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;padding:52px 0;border-bottom:1px solid var(--line)}
 .svc-detail:first-of-type{padding-top:10px}
-@media(max-width:860px){.svc-detail{grid-template-columns:1fr;gap:20px}}
-.svc-detail h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:14px 0 12px}
+@media(max-width:860px){.svc-detail{grid-template-columns:1fr;gap:20px;padding:40px 0}}
+.svc-detail h2{font-family:var(--serif);font-size:clamp(30px,3.8vw,40px);font-weight:600;margin:14px 0 12px}
 .svc-detail .for{color:var(--muted);font-size:15.5px}
 .svc-detail .for b{color:var(--ink)}
 
 /* about */
 .principles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
 @media(max-width:700px){.principles{grid-template-columns:1fr}}
-.principles .card h3{font-size:19px;margin-bottom:8px}
+.principles .card h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:12px 0 8px}
 .principles .card p{color:var(--muted);font-size:15.5px}
-.profile-card{background:var(--dark);color:var(--dark-ink);border-radius:24px;padding:36px}
-.profile-card .mono{color:#5eeaa5;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.profile-card h2{font-size:clamp(28px,4vw,38px);font-weight:900;margin:12px 0 6px}
+.profile-card{background:var(--ink);color:var(--dark-ink);border-radius:24px;padding:38px;border-top:3px solid var(--gold)}
+.profile-card .mono{color:var(--mint);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.profile-card h2{font-family:var(--serif);font-size:clamp(32px,4.2vw,42px);font-weight:600;margin:12px 0 6px}
 .profile-card .role{color:var(--dark-muted)}
 .profile-rows{margin-top:26px;border-top:1px solid #22382a}
 .profile-rows div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #22382a;font-size:15px}
 .profile-rows dt{color:var(--dark-muted);font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
 .profile-rows dd{margin:0;text-align:right;font-weight:600}
 
-/* checklist page */
+/* checklist page: dark incident-report header, light checks */
+.incident-head{
+  background-color:var(--dark);color:var(--dark-ink);
+  background-image:
+    linear-gradient(rgba(232,179,75,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(232,179,75,.05) 1px,transparent 1px);
+  background-size:46px 46px;
+}
+.incident-head .page-hero{padding:64px 0 60px}
+.incident-head .crumb{color:var(--dark-muted)}
+.incident-head .crumb a{color:var(--mint)}
+.incident-head .eyebrow{color:var(--amber)}
+.incident-head .eyebrow::before{background:var(--amber)}
+.incident-head h1{font-family:"Archivo",system-ui,sans-serif;font-weight:900;letter-spacing:-.02em}
+.incident-head .lede{color:var(--dark-muted)}
+.incident-head .btn.primary{background:var(--mint);color:var(--dark)}
+.incident-head .btn.ghost{border-color:#35503f;color:var(--dark-ink);background:transparent}
+.incident-head .btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+.incident-head .copied{color:var(--mint)}
+.incident-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:22px;border-top:1px solid #22382a;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.06em;color:var(--dark-muted);text-transform:uppercase}
+.incident-meta b{color:var(--amber);font-weight:600}
 .check-item{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
 .check-item button{
   width:100%;display:flex;gap:18px;align-items:center;text-align:left;background:none;border:none;color:var(--ink);
   font:inherit;cursor:pointer;padding:22px 24px;min-height:56px;
 }
-.check-item .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--amber);font-size:14px;flex:0 0 auto}
-.check-item h3{font-size:clamp(18px,2.6vw,22px);font-weight:700;flex:1}
+.check-item .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--amber-ink);font-size:13.5px;flex:0 0 auto;
+  width:38px;height:38px;border-radius:50%;background:var(--amber-soft);border:1.5px solid var(--amber);
+  display:grid;place-items:center}
+.check-item h3{font-family:var(--serif);font-size:clamp(20px,2.8vw,25px);font-weight:600;flex:1}
 .check-item .chev{font-family:"IBM Plex Mono",monospace;color:var(--muted);transition:transform .2s ease}
 .check-item.open .chev{transform:rotate(45deg)}
-.check-item .body{display:none;padding:0 24px 24px 66px;color:var(--muted);max-width:72ch}
+.check-item .body{display:none;padding:0 24px 26px 80px;color:var(--muted);max-width:72ch}
 .check-item.open .body{display:block}
 .check-item .body b{color:var(--ink)}
 .check-item .body .fix{margin-top:12px;background:var(--amber-soft);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink)}
 @media(max-width:560px){.check-item .body{padding-left:24px}.check-item button{padding:18px}}
 
 /* contact / message builder */
-.builder{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px}
+.builder{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:24px;padding:34px}
 @media(max-width:560px){.builder{padding:22px}}
 .field{margin-bottom:24px}
 .field label,.field .flabel{display:block;font-weight:700;margin-bottom:11px;font-size:15.5px}
@@ -273,7 +295,6 @@ ul.ticks li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
   font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
 }
 .copied{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:600;min-height:20px;margin-top:10px}
-@media(prefers-color-scheme:dark){.copied{color:#5eeaa5}}
 
 /* footer */
 footer{background:var(--dark);color:var(--dark-muted);padding:56px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -317,8 +338,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
         <h1>I build the technical side of crypto — <span class="hl">bots, servers &amp; APIs</span> that stay up.</h1>
         <p class="lede">I'm Samuel Morenikeji, a crypto technical builder helping token teams, trading communities, agencies and platforms launch and automate — without the 3AM failures.</p>
         <div class="btn-row">
-          <a class="btn primary" href="#/contact">Start a project <span class="arrow">→</span></a>
-          <a class="btn on-dark" href="#/services">See services</a>
+          <a class="btn primary" href="#/contact">Work with me <span class="arrow">→</span></a>
+          <a class="btn on-dark" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Telegram @samuelmorenikej</a>
         </div>
         <div class="hero-meta">
           <span><span class="dot" aria-hidden="true"></span><b>Open to</b> new client work</span>
@@ -328,13 +349,12 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
       </div>
       <div class="term" aria-label="Illustration of a monitored trading bot">
         <div class="term-head"><i></i><i></i><i></i><span>bot — production</span></div>
-        <div class="term-body"><span class="d">$</span> bot status
-<span class="g">●</span> connected        <span class="d">exchange websocket</span>
-<span class="g">●</span> heartbeat        <span class="d">alerts armed</span>
-<span class="g">●</span> rate limits      <span class="d">tracked, not guessed</span>
-<span class="y">↻</span> reconnect        <span class="d">backoff + resume</span>
-<span class="g">●</span> orders           <span class="d">idempotent, no doubles</span>
-<span class="d">— the boring parts, handled.</span></div>
+        <div class="term-body"><span class="d">$</span> bot status --night
+<span class="g">✓</span> websocket: reconnected
+<span class="g">✓</span> heartbeat: alive
+<span class="g">✓</span> rate-limit: handled
+<span class="g">✓</span> orders: idempotent, no doubles
+<span class="y">▲ 03:00 alert: handled</span> <span class="d">— before you wake up</span></div>
         <div class="term-foot">
           <div><b>Trading bots</b><span>Built &amp; hardened</span></div>
           <div><b>Servers</b><span>Deployed &amp; monitored</span></div>
@@ -531,7 +551,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
       <div>
         <div class="btn-row" style="margin-top:6px">
           <a class="btn primary" href="#/contact">Tell me what you need <span class="arrow">→</span></a>
-          <a class="btn on-dark" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Telegram @samuelmorenikej</a>
+          <a class="btn ghost" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Telegram @samuelmorenikej</a>
         </div>
       </div>
     </div>
@@ -608,9 +628,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 
 <!-- ================= CHECKLIST ================= -->
 <div class="page" id="page-checklist">
+  <div class="incident-head">
   <div class="wrap page-hero">
     <p class="crumb"><a href="#/home">Home</a> / 3AM Checklist</p>
-    <p class="eyebrow">Insights · Reliability</p>
+    <p class="eyebrow">Incident report · Reliability</p>
     <h1>Your bot fails at 3AM. Here's the checklist.</h1>
     <p class="lede">Your trading bot doesn't fail when you test it. It fails at 3AM — when a connection drops, a rate limit bites, or a retry places the same order twice. These are the five checks I run through with traders and teams. Tap each one for the detail.</p>
     <div class="btn-row">
@@ -618,6 +639,12 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
       <a class="btn primary" href="#/contact">Get yours hardened <span class="arrow">→</span></a>
     </div>
     <p class="copied" id="copyChecklistMsg" role="status"></p>
+    <div class="incident-meta">
+      <span>Severity <b>03:00</b></span>
+      <span>Checks <b>05</b></span>
+      <span>Status <b>Preventable</b></span>
+    </div>
+  </div>
   </div>
 
   <section style="padding-top:30px">
@@ -745,7 +772,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
           </ul>
         </div>
         <div class="card" style="margin-top:16px;background:var(--amber-soft);border-color:transparent">
-          <p class="mono" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:600">Before you write</p>
+          <p class="mono" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink);font-weight:600">Before you write</p>
           <p style="margin-top:8px">Running a trading bot? Run it against the <a href="#/checklist" style="font-weight:700">3AM checklist</a> first — mentioning which checks fail makes for a very good first message.</p>
         </div>
       </div>
