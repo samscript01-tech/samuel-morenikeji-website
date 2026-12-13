@@ -57,7 +57,7 @@ header{
 nav.main{margin-left:auto;display:flex;gap:4px;align-items:center}
 nav.main a{
   text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);
-  padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+  padding:10px 11px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
 }
 nav.main a:hover{color:var(--ink);background:var(--surface2)}
 nav.main a.active{color:var(--accent-ink);background:var(--accent)}
@@ -66,7 +66,7 @@ nav.main a.cta:hover{background:var(--ink);color:var(--bg)}
 nav.main a.cta.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .menu-btn{display:none;margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--ink);
   border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;min-height:44px;cursor:pointer}
-@media(max-width:860px){
+@media(max-width:980px){
   .menu-btn{display:block}
   nav.main{
     display:none;position:absolute;left:16px;right:16px;top:calc(100% + 8px);
@@ -296,6 +296,45 @@ ul.ticks li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 }
 .copied{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:600;min-height:20px;margin-top:10px}
 
+
+/* bot samples */
+.demo-note{display:flex;gap:16px;align-items:flex-start;background:var(--amber-soft);border-radius:var(--radius);padding:20px 22px;margin-top:34px;max-width:880px}
+.demo-note .tag{background:var(--amber);color:var(--dark);flex:0 0 auto;margin-top:2px}
+.demo-note p{color:var(--ink);font-size:15.5px}
+.demo-note p b{font-weight:700}
+.sample{padding:52px 0;border-bottom:1px solid var(--line)}
+.sample:first-of-type{padding-top:8px}
+.sample-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:start}
+@media(max-width:900px){.sample-grid{grid-template-columns:1fr;gap:28px}}
+.sample-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sample-head .tag.demo{background:var(--amber);color:var(--dark)}
+.sample h2{font-family:var(--serif);font-size:clamp(30px,3.8vw,40px);font-weight:600;margin:16px 0 12px}
+.sample .does{color:var(--muted)}
+.sample .for{color:var(--muted);font-size:15.5px;margin-top:14px}
+.sample .for b{color:var(--ink)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.stack span{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.sample h3.rel{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+.sample .btn-row{margin-top:28px;align-items:center}
+.sample .want{font-family:var(--serif);font-size:20px;font-weight:600}
+.demo-term .term-body{white-space:normal;padding-bottom:18px}
+.log-line{opacity:1;transition:opacity .25s ease}
+.log-line.pending{opacity:.14}
+.term-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  padding:14px 16px;border-top:1px solid #22382a}
+.replay-btn{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;cursor:pointer;
+  background:transparent;color:var(--mint);border:1.5px solid #35503f;border-radius:999px;
+  padding:9px 16px;min-height:44px}
+.replay-btn:hover{border-color:var(--mint)}
+.demo-status{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dark-muted)}
+.read-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:860px){.read-strip{grid-template-columns:1fr}}
+.read-strip .card{padding:26px}
+.read-strip h3{font-size:21px;margin:12px 0 8px}
+.read-strip p{color:var(--muted);font-size:15.5px}
+
 /* footer */
 footer{background:var(--dark);color:var(--dark-muted);padding:56px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
@@ -320,6 +359,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="#/home" data-nav="home">Home</a>
       <a href="#/services" data-nav="services">Services</a>
+      <a href="#/bot-samples" data-nav="bot-samples">Bot Samples</a>
       <a href="#/about" data-nav="about">About</a>
       <a href="#/checklist" data-nav="checklist">3AM Checklist</a>
       <a href="#/contact" data-nav="contact" class="cta">Work with me</a>
@@ -553,6 +593,196 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
           <a class="btn primary" href="#/contact">Tell me what you need <span class="arrow">→</span></a>
           <a class="btn ghost" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Telegram @samuelmorenikej</a>
         </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ================= BOT SAMPLES ================= -->
+<div class="page" id="page-bot-samples">
+  <div class="wrap page-hero">
+    <p class="crumb"><a href="#/home">Home</a> / Bot Samples</p>
+    <p class="eyebrow">Bot samples</p>
+    <h1>See how I build bots that stay up</h1>
+    <p class="lede">Four demo builds showing the approach behind the work: what each bot does, who it's for, the stack, and — the part that matters at 3AM — the reliability features built in from the start.</p>
+    <div class="demo-note">
+      <span class="tag">Demo</span>
+      <p><b>These are sample builds, not client work.</b> No client names, results or profits are claimed here. Each one is a working pattern I can adapt to your exchange, community or platform — press <b>Replay demo log</b> on any sample to watch its status log run.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:36px;padding-bottom:20px">
+    <div class="wrap">
+
+      <article class="sample">
+        <div class="sample-grid">
+          <div>
+            <div class="sample-head"><span class="tag demo">Demo sample 01</span><span class="tag">Trading bot</span></div>
+            <h2>NightWatch — trading bot with reliability hardening</h2>
+            <p class="does">Executes a strategy's signals on an exchange, watches its own connection and orders, and reports to Telegram — so a dropped websocket or a timed-out order at 3AM becomes a handled event, not a surprise position.</p>
+            <p class="for"><b>Who it's for:</b> traders and trading groups whose bot works in testing but misbehaves live.</p>
+            <div class="stack" aria-label="Stack"><span>Node.js</span><span>Exchange REST + WebSocket API</span><span>Telegram alerts</span><span>VPS deployment</span></div>
+            <h3 class="rel">Reliability built in</h3>
+            <ul class="ticks">
+              <li><b>Reconnect with backoff</b> and state resync after a dropped connection</li>
+              <li><b>Rate-limit budget</b> tracked before the exchange throttles or bans</li>
+              <li><b>Idempotent orders</b> — client order IDs, so retries never double-place</li>
+              <li><b>Heartbeat + alerts</b> to Telegram the moment something is off</li>
+            </ul>
+            <div class="btn-row">
+              <span class="want">Want one like this?</span>
+              <a class="btn primary" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Message me on Telegram <span class="arrow">→</span></a>
+            </div>
+          </div>
+          <div class="term demo-term" aria-label="Demo status log for the NightWatch trading bot">
+            <div class="term-head"><i></i><i></i><i></i><span>nightwatch — demo log</span></div>
+            <div class="term-body">
+              <div class="log-line"><span class="d">02:58</span> websocket: connected, state synced</div>
+              <div class="log-line"><span class="d">03:00</span> <span class="y">▲ connection dropped</span> — reconnecting (backoff 2s)</div>
+              <div class="log-line"><span class="d">03:00</span> <span class="g">✓ reconnected</span>, open orders verified</div>
+              <div class="log-line"><span class="d">03:01</span> signal received → order placed <span class="d">(client-id nw-1042)</span></div>
+              <div class="log-line"><span class="d">03:01</span> response timed out → retry recognised, <span class="g">no double order</span></div>
+              <div class="log-line"><span class="d">03:05</span> <span class="g">✓ heartbeat: alive</span> · rate-limit budget 82% free</div>
+            </div>
+            <div class="term-actions">
+              <button type="button" class="replay-btn">▶ Replay demo log</button>
+              <span class="demo-status">Simulated log · demo build</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample">
+        <div class="sample-grid">
+          <div>
+            <div class="sample-head"><span class="tag demo">Demo sample 02</span><span class="tag">Alert bot</span></div>
+            <h2>RateWatch — price &amp; rate alert bot</h2>
+            <p class="does">Watches prices and exchange rates across more than one source, checks them against each other, and sends a clean alert when a level you care about is crossed — without spamming the same alert every minute.</p>
+            <p class="for"><b>Who it's for:</b> DeFi and data startups, fintech teams, and communities that act on rate moves.</p>
+            <div class="stack" aria-label="Stack"><span>Python</span><span>Multi-source price APIs</span><span>Telegram delivery</span><span>Scheduled checks</span></div>
+            <h3 class="rel">Reliability built in</h3>
+            <ul class="ticks">
+              <li><b>Outlier checks</b> — a single bad feed never triggers a false alert</li>
+              <li><b>Alert cooldowns &amp; de-duplication</b> — one clear message, not fifty</li>
+              <li><b>Source failover</b> — if one API goes down, the others carry on</li>
+              <li><b>Uptime heartbeat</b> — silence means “no move”, never “bot is dead”</li>
+            </ul>
+            <div class="btn-row">
+              <span class="want">Want one like this?</span>
+              <a class="btn primary" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Message me on Telegram <span class="arrow">→</span></a>
+            </div>
+          </div>
+          <div class="term demo-term" aria-label="Demo status log for the RateWatch alert bot">
+            <div class="term-head"><i></i><i></i><i></i><span>ratewatch — demo log</span></div>
+            <div class="term-body">
+              <div class="log-line"><span class="d">09:00</span> sources: 3/3 responding</div>
+              <div class="log-line"><span class="d">09:04</span> one feed spiked 8% — <span class="y">▲ outlier rejected</span>, no alert sent</div>
+              <div class="log-line"><span class="d">09:12</span> rate crossed your level on 2 of 3 sources</div>
+              <div class="log-line"><span class="d">09:12</span> <span class="g">✓ alert sent</span> to Telegram · cooldown 30 min</div>
+              <div class="log-line"><span class="d">09:20</span> source B timed out → failed over to source C</div>
+              <div class="log-line"><span class="d">09:30</span> <span class="g">✓ heartbeat: alive</span> · next check in 60s</div>
+            </div>
+            <div class="term-actions">
+              <button type="button" class="replay-btn">▶ Replay demo log</button>
+              <span class="demo-status">Simulated log · demo build</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample">
+        <div class="sample-grid">
+          <div>
+            <div class="sample-head"><span class="tag demo">Demo sample 03</span><span class="tag">Community automation</span></div>
+            <h2>SignalDesk — community &amp; signal automation bot</h2>
+            <p class="does">Runs the repetitive side of a trading community: structured signal templates instead of free-text chaos, member onboarding and access checks, and scheduled posts — with admins approving anything that goes out.</p>
+            <p class="for"><b>Who it's for:</b> trading groups, signal communities and token projects growing a Telegram community.</p>
+            <div class="stack" aria-label="Stack"><span>Node.js</span><span>Telegram Bot API</span><span>Database</span><span>Admin approval flow</span></div>
+            <h3 class="rel">Reliability built in</h3>
+            <ul class="ticks">
+              <li><b>Queued sending with retries</b> — Telegram hiccups don't lose posts</li>
+              <li><b>Duplicate protection</b> — the same signal never posts twice</li>
+              <li><b>Admin audit log</b> — who approved what, and when</li>
+              <li><b>Heartbeat + alerts</b> — admins hear about failures first</li>
+            </ul>
+            <div class="btn-row">
+              <span class="want">Want one like this?</span>
+              <a class="btn primary" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Message me on Telegram <span class="arrow">→</span></a>
+            </div>
+          </div>
+          <div class="term demo-term" aria-label="Demo status log for the SignalDesk community bot">
+            <div class="term-head"><i></i><i></i><i></i><span>signaldesk — demo log</span></div>
+            <div class="term-body">
+              <div class="log-line"><span class="d">14:02</span> signal drafted from template <span class="d">(pair, entry, stop, targets)</span></div>
+              <div class="log-line"><span class="d">14:03</span> admin approved → queued for channel</div>
+              <div class="log-line"><span class="d">14:03</span> <span class="g">✓ posted once</span> · duplicate check passed</div>
+              <div class="log-line"><span class="d">14:15</span> 12 new members onboarded, access verified</div>
+              <div class="log-line"><span class="d">14:30</span> scheduled market update sent</div>
+              <div class="log-line"><span class="d">14:45</span> <span class="g">✓ heartbeat: alive</span> · queue empty</div>
+            </div>
+            <div class="term-actions">
+              <button type="button" class="replay-btn">▶ Replay demo log</button>
+              <span class="demo-status">Simulated log · demo build</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" style="border-bottom:none">
+        <div class="sample-grid">
+          <div>
+            <div class="sample-head"><span class="tag demo">Demo sample 04</span><span class="tag">API monitor</span></div>
+            <h2>PulseCheck — API integration monitor</h2>
+            <p class="does">Watches the integrations your product depends on — exchange and platform APIs, webhooks, balance and reconciliation jobs — and raises an alert with context the moment one degrades, instead of your users finding out first.</p>
+            <p class="for"><b>Who it's for:</b> exchanges, platforms, fintechs and agencies running integrations for clients.</p>
+            <div class="stack" aria-label="Stack"><span>Python / Node.js</span><span>REST + webhook checks</span><span>Telegram incident alerts</span><span>Uptime reporting</span></div>
+            <h3 class="rel">Reliability built in</h3>
+            <ul class="ticks">
+              <li><b>Latency &amp; error-rate tracking</b>, not just “up or down”</li>
+              <li><b>Rate-limit and auth-expiry warnings</b> before they become outages</li>
+              <li><b>Reconciliation status checks</b> — mismatches flagged early</li>
+              <li><b>Incident alerts with context</b> — what failed, since when, what's next</li>
+            </ul>
+            <div class="btn-row">
+              <span class="want">Want one like this?</span>
+              <a class="btn primary" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Message me on Telegram <span class="arrow">→</span></a>
+            </div>
+          </div>
+          <div class="term demo-term" aria-label="Demo status log for the PulseCheck API monitor">
+            <div class="term-head"><i></i><i></i><i></i><span>pulsecheck — demo log</span></div>
+            <div class="term-body">
+              <div class="log-line"><span class="d">22:00</span> checks: 6 endpoints · all within latency budget</div>
+              <div class="log-line"><span class="d">22:07</span> <span class="y">▲ exchange API latency rising</span> (3 checks)</div>
+              <div class="log-line"><span class="d">22:08</span> alert sent with context · watching closely</div>
+              <div class="log-line"><span class="d">22:14</span> <span class="g">✓ latency back to normal</span> · incident closed</div>
+              <div class="log-line"><span class="d">22:30</span> reconciliation job: <span class="g">✓ matched</span>, no mismatches</div>
+              <div class="log-line"><span class="d">23:00</span> <span class="g">✓ heartbeat: alive</span> · API keys valid 41 more days</div>
+            </div>
+            <div class="term-actions">
+              <button type="button" class="replay-btn">▶ Replay demo log</button>
+              <span class="demo-status">Simulated log · demo build</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">How to read these samples</p>
+      <h2 style="font-size:clamp(30px,4.4vw,44px)">The pattern matters more than the bot.</h2>
+      <p class="lede">Every sample is built around the same five reliability checks from the <a href="#/checklist" style="font-weight:700;color:var(--ink)">3AM checklist</a> — because that's the layer that decides whether a bot survives production.</p>
+      <div class="read-strip">
+        <div class="card"><span class="num">01</span><h3>Adapted, not copied</h3><p>Your exchange, your community, your thresholds. The demo shows the shape; the build is fitted to your setup.</p></div>
+        <div class="card"><span class="num">02</span><h3>Start with one piece</h3><p>Pick the sample closest to your problem and we start small and defined — hardening, an alert flow, a monitor.</p></div>
+        <div class="card"><span class="num">03</span><h3>Judged on the work</h3><p>No invented results here, and none promised there. You see the outline first, then judge the delivered piece.</p></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Tell me which one you need <span class="arrow">→</span></a>
+        <a class="btn ghost" href="#/services">See all services</a>
       </div>
     </div>
   </section>
@@ -794,6 +1024,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
         <ul>
           <li><a href="#/home">Home</a></li>
           <li><a href="#/services">Services</a></li>
+          <li><a href="#/bot-samples">Bot Samples</a></li>
           <li><a href="#/about">About</a></li>
           <li><a href="#/checklist">3AM Checklist</a></li>
           <li><a href="#/contact">Contact</a></li>
@@ -823,6 +1054,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
   var PAGES = {
     home:      "Samuel Morenikeji — Crypto Technical Builder",
     services:  "Services — Samuel Morenikeji",
+    "bot-samples": "Bot Samples — Samuel Morenikeji",
     about:     "About — Samuel Morenikeji",
     checklist: "The 3AM Checklist — Samuel Morenikeji",
     contact:   "Contact — Samuel Morenikeji"
@@ -905,6 +1137,33 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
       copyText(text, document.getElementById("copyChecklistMsg"), "Checklist copied — paste it anywhere.");
     });
   }
+
+
+  /* bot sample demo log replay */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".demo-term").forEach(function(term){
+    var btn = term.querySelector(".replay-btn");
+    var status = term.querySelector(".demo-status");
+    var lines = term.querySelectorAll(".log-line");
+    if (!btn || !lines.length) return;
+    var timers = [];
+    btn.addEventListener("click", function(){
+      timers.forEach(clearTimeout); timers = [];
+      if (reduceMotion){
+        lines.forEach(function(l){ l.classList.remove("pending"); });
+        if (status) status.textContent = "Demo log shown · simulated";
+        return;
+      }
+      lines.forEach(function(l){ l.classList.add("pending"); });
+      if (status) status.textContent = "Replaying demo log…";
+      lines.forEach(function(l, i){
+        timers.push(setTimeout(function(){
+          l.classList.remove("pending");
+          if (i === lines.length - 1 && status) status.textContent = "Demo log complete · simulated";
+        }, 350 + i * 650));
+      });
+    });
+  });
 
   /* message builder */
   var who = "a token / Web3 project";
