@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Samuel Morenikeji — Crypto Technical Builder in Lagos, Nigeria. Trading bots, server infrastructure and API integrations for crypto teams.">
+<link rel="icon" href="data:,">
+<title>Samuel Morenikeji — Crypto Technical Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#e9efe9; --ink:#101814; --muted:#5b6a60;
+  --line:#d5ddd4; --accent:#0a7a4b; --accent-ink:#ffffff; --accent-soft:#dff2e6;
+  --dark:#0c1712; --dark2:#122219; --dark-ink:#eef6f0; --dark-muted:#a9bdb0;
+  --amber:#b7791f; --amber-soft:#fdf0d3; --radius:18px;
+  --shadow:0 18px 44px rgba(16,24,20,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b120e; --surface:#121d16; --surface2:#18261c; --ink:#edf4ee; --muted:#a7b8ab;
+    --line:#26362b; --accent:#2fbf82; --accent-ink:#06130c; --accent-soft:#173528;
+    --dark:#060d09; --dark2:#0d1a12; --amber:#e8b34b; --amber-soft:#2e2510;
+    --shadow:0 18px 44px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.display{font-family:"Archivo",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- header / nav ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.01em;padding:8px 0;min-height:44px}
+.brand .mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:var(--dark);color:#5eeaa5;
+  display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;
+  border:1px solid var(--line);
+}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav.main{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav.main a{
+  text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);
+  padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+}
+nav.main a:hover{color:var(--ink);background:var(--surface2)}
+nav.main a.active{color:var(--accent-ink);background:var(--accent)}
+nav.main a.cta{color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
+nav.main a.cta:hover{background:var(--ink);color:var(--bg)}
+nav.main a.cta.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.menu-btn{display:none;margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;min-height:44px;cursor:pointer}
+@media(max-width:860px){
+  .menu-btn{display:block}
+  nav.main{
+    display:none;position:absolute;left:16px;right:16px;top:calc(100% + 8px);
+    flex-direction:column;align-items:stretch;gap:2px;padding:10px;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  }
+  nav.main.open{display:flex}
+  nav.main a{justify-content:flex-start;padding:12px 14px}
+  nav.main a.cta{margin:6px 0 0;justify-content:center}
+}
+
+/* ---------- pages ---------- */
+.page{display:none}
+.page.active{display:block;animation:pagein .28s ease both}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section{padding:72px 0}
+@media(max-width:700px){section{padding:48px 0}}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+.lede{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:62ch}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:16px;
+  padding:13px 22px;border-radius:999px;min-height:48px;border:1.5px solid transparent;cursor:pointer;font-family:inherit;
+  transition:transform .15s ease,background .15s ease,color .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.on-dark{border-color:#35503f;color:var(--dark-ink);background:transparent}
+.btn.on-dark:hover{border-color:#5eeaa5;color:#5eeaa5}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.arrow{font-family:"IBM Plex Mono",monospace;font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{background:var(--dark);color:var(--dark-ink);padding:0;overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;padding:76px 0 84px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px;padding:52px 0 60px}}
+.hero .eyebrow{color:#5eeaa5}.hero .eyebrow::before{background:#5eeaa5}
+.hero h1{font-size:clamp(40px,6.4vw,68px);font-weight:900}
+.hero h1 .hl{color:#5eeaa5}
+.hero .lede{color:var(--dark-muted);margin-top:22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:24px;border-top:1px solid #22382a;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--dark-muted)}
+.hero-meta b{color:var(--dark-ink);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5eeaa5;margin-right:8px;box-shadow:0 0 0 4px rgba(94,234,165,.16)}
+
+/* terminal card */
+.term{background:var(--dark2);border:1px solid #274434;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.term-head{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid #22382a;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dark-muted)}
+.term-head i{width:11px;height:11px;border-radius:50%;background:#2c4a38;display:block}
+.term-head i:first-child{background:#e0655a}.term-head i:nth-child(2){background:#e8b34b}.term-head i:nth-child(3){background:#5eeaa5}
+.term-head span{margin-left:8px;letter-spacing:.06em}
+.term-body{padding:20px 20px 8px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.85;color:#cfe3d4;white-space:pre-wrap;word-break:break-word}
+.term-body .g{color:#5eeaa5}.term-body .y{color:#e8b34b}.term-body .d{color:#7d9687}
+.term-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #22382a;margin-top:14px}
+.term-foot div{padding:14px 16px;border-left:1px solid #22382a}
+.term-foot div:first-child{border-left:none}
+.term-foot b{display:block;font-family:"Archivo",sans-serif;font-size:15px;color:var(--dark-ink);line-height:1.25}
+.term-foot span{font-size:12px;color:var(--dark-muted);line-height:1.35;display:block;margin-top:3px}
+@media(max-width:480px){.term-body{font-size:12.5px}.term-foot div{padding:12px}}
+
+/* ---------- generic blocks ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:32px}}
+h2.title{font-size:clamp(30px,4.4vw,44px);font-weight:800;margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 11px}
+@media(prefers-color-scheme:dark){.tag{color:#5eeaa5}}
+ul.ticks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:11px}
+ul.ticks li{padding-left:30px;position:relative;color:var(--muted)}
+ul.ticks li b{color:var(--ink)}
+ul.ticks li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;
+  background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;display:grid;place-items:center}
+@media(prefers-color-scheme:dark){ul.ticks li::before{color:#5eeaa5}}
+
+/* who strip */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:860px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.who{grid-template-columns:1fr}}
+.who .card{padding:24px}
+.who h3{font-size:19px;font-weight:700;margin:14px 0 8px}
+.who p{color:var(--muted);font-size:15.5px}
+.num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent)}
+@media(prefers-color-scheme:dark){.num{color:#5eeaa5}}
+
+/* services preview rows */
+.svc-list{margin-top:40px;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;
+  padding:26px 10px;border-bottom:1px solid var(--line);text-decoration:none;border-radius:6px}
+.svc-row:hover{background:var(--surface)}
+.svc-row h3{font-size:clamp(20px,2.6vw,26px);font-weight:700}
+.svc-row p{color:var(--muted);margin-top:5px;max-width:58ch;font-size:15.5px}
+.svc-row .go{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);white-space:nowrap}
+@media(prefers-color-scheme:dark){.svc-row .go{color:#5eeaa5}}
+@media(max-width:600px){.svc-row{grid-template-columns:1fr;gap:6px;padding:22px 6px}.svc-row .num{order:-1}}
+
+/* 3AM band */
+.band{background:var(--dark);color:var(--dark-ink)}
+.band .eyebrow{color:#e8b34b}.band .eyebrow::before{background:#e8b34b}
+.band h2{font-size:clamp(32px,5vw,52px);font-weight:900;max-width:16ch}
+.band h2 .hl{color:#e8b34b}
+.band .lede{color:var(--dark-muted);margin-top:20px}
+.check-mini{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid #274434;border-radius:var(--radius);overflow:hidden;background:var(--dark2)}
+.check-mini li{display:flex;gap:16px;align-items:baseline;padding:17px 20px;border-bottom:1px solid #22382a;font-size:16px}
+.check-mini li:last-child{border-bottom:none}
+.check-mini .n{font-family:"IBM Plex Mono",monospace;color:#e8b34b;font-weight:600;font-size:13px}
+.check-mini span{color:var(--dark-muted);font-size:14.5px;display:block}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.step .big{font-family:"Archivo",sans-serif;font-size:44px;font-weight:900;color:var(--accent-soft);line-height:1;
+  -webkit-text-stroke:1.5px var(--accent);color:transparent}
+.step h3{font-size:20px;margin:16px 0 8px}
+.step p{color:var(--muted);font-size:15.5px}
+
+/* link-in-bio strip */
+.links-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media(max-width:860px){.links-strip{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.links-strip{grid-template-columns:1fr}}
+.link-card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:18px;text-decoration:none;min-height:72px}
+.link-card:hover{border-color:var(--accent)}
+.link-card .ic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--dark);color:#5eeaa5;
+  display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:16px}
+.link-card b{display:block;line-height:1.25}
+.link-card span{font-size:13.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace;word-break:break-all}
+.link-card .go{margin-left:auto;color:var(--accent);font-family:"IBM Plex Mono",monospace;font-weight:600}
+@media(prefers-color-scheme:dark){.link-card .go{color:#5eeaa5}}
+
+/* page hero (inner pages) */
+.page-hero{padding:64px 0 8px}
+.page-hero h1{font-size:clamp(38px,6vw,60px);font-weight:900;max-width:18ch}
+.page-hero .lede{margin-top:20px}
+.crumb{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);margin-bottom:22px}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600}
+@media(prefers-color-scheme:dark){.crumb a{color:#5eeaa5}}
+
+/* service detail */
+.svc-detail{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;padding:44px 0;border-bottom:1px solid var(--line)}
+.svc-detail:first-of-type{padding-top:10px}
+@media(max-width:860px){.svc-detail{grid-template-columns:1fr;gap:20px}}
+.svc-detail h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:14px 0 12px}
+.svc-detail .for{color:var(--muted);font-size:15.5px}
+.svc-detail .for b{color:var(--ink)}
+
+/* about */
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+@media(max-width:700px){.principles{grid-template-columns:1fr}}
+.principles .card h3{font-size:19px;margin-bottom:8px}
+.principles .card p{color:var(--muted);font-size:15.5px}
+.profile-card{background:var(--dark);color:var(--dark-ink);border-radius:24px;padding:36px}
+.profile-card .mono{color:#5eeaa5;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.profile-card h2{font-size:clamp(28px,4vw,38px);font-weight:900;margin:12px 0 6px}
+.profile-card .role{color:var(--dark-muted)}
+.profile-rows{margin-top:26px;border-top:1px solid #22382a}
+.profile-rows div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #22382a;font-size:15px}
+.profile-rows dt{color:var(--dark-muted);font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.profile-rows dd{margin:0;text-align:right;font-weight:600}
+
+/* checklist page */
+.check-item{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+.check-item button{
+  width:100%;display:flex;gap:18px;align-items:center;text-align:left;background:none;border:none;color:var(--ink);
+  font:inherit;cursor:pointer;padding:22px 24px;min-height:56px;
+}
+.check-item .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--amber);font-size:14px;flex:0 0 auto}
+.check-item h3{font-size:clamp(18px,2.6vw,22px);font-weight:700;flex:1}
+.check-item .chev{font-family:"IBM Plex Mono",monospace;color:var(--muted);transition:transform .2s ease}
+.check-item.open .chev{transform:rotate(45deg)}
+.check-item .body{display:none;padding:0 24px 24px 66px;color:var(--muted);max-width:72ch}
+.check-item.open .body{display:block}
+.check-item .body b{color:var(--ink)}
+.check-item .body .fix{margin-top:12px;background:var(--amber-soft);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink)}
+@media(max-width:560px){.check-item .body{padding-left:24px}.check-item button{padding:18px}}
+
+/* contact / message builder */
+.builder{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px}
+@media(max-width:560px){.builder{padding:22px}}
+.field{margin-bottom:24px}
+.field label,.field .flabel{display:block;font-weight:700;margin-bottom:11px;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  font:inherit;font-size:14.5px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:999px;cursor:pointer;
+  background:var(--bg);border:1.5px solid var(--line);color:var(--muted);
+}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.field input[type="text"],.field textarea{
+  width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 16px;min-height:48px;
+}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.preview{
+  background:var(--dark);color:#d7e8db;border-radius:16px;padding:22px;
+  font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+}
+.copied{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:600;min-height:20px;margin-top:10px}
+@media(prefers-color-scheme:dark){.copied{color:#5eeaa5}}
+
+/* footer */
+footer{background:var(--dark);color:var(--dark-muted);padding:56px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:30px}}
+footer h3{color:var(--dark-ink);font-size:17px;margin-bottom:14px}
+footer a{color:var(--dark-muted);text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 0}
+footer a:hover{color:#5eeaa5}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.foot-base{margin-top:44px;padding-top:22px;border-top:1px solid #22382a;display:flex;flex-wrap:wrap;gap:10px 28px;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#/home" data-route-link="home">
+      <span class="mark" aria-hidden="true">SM</span>
+      <span>Samuel Morenikeji<small>Crypto Technical Builder</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#/home" data-nav="home">Home</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/checklist" data-nav="checklist">3AM Checklist</a>
+      <a href="#/contact" data-nav="contact" class="cta">Work with me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HOME ================= -->
+<div class="page" id="page-home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Lagos, Nigeria · Associated with CoinGecko</p>
+        <h1>I build the technical side of crypto — <span class="hl">bots, servers &amp; APIs</span> that stay up.</h1>
+        <p class="lede">I'm Samuel Morenikeji, a crypto technical builder helping token teams, trading communities, agencies and platforms launch and automate — without the 3AM failures.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#/contact">Start a project <span class="arrow">→</span></a>
+          <a class="btn on-dark" href="#/services">See services</a>
+        </div>
+        <div class="hero-meta">
+          <span><span class="dot" aria-hidden="true"></span><b>Open to</b> new client work</span>
+          <span><b>Based in</b> Lagos, Nigeria</span>
+          <span><b>Works with</b> teams worldwide</span>
+        </div>
+      </div>
+      <div class="term" aria-label="Illustration of a monitored trading bot">
+        <div class="term-head"><i></i><i></i><i></i><span>bot — production</span></div>
+        <div class="term-body"><span class="d">$</span> bot status
+<span class="g">●</span> connected        <span class="d">exchange websocket</span>
+<span class="g">●</span> heartbeat        <span class="d">alerts armed</span>
+<span class="g">●</span> rate limits      <span class="d">tracked, not guessed</span>
+<span class="y">↻</span> reconnect        <span class="d">backoff + resume</span>
+<span class="g">●</span> orders           <span class="d">idempotent, no doubles</span>
+<span class="d">— the boring parts, handled.</span></div>
+        <div class="term-foot">
+          <div><b>Trading bots</b><span>Built &amp; hardened</span></div>
+          <div><b>Servers</b><span>Deployed &amp; monitored</span></div>
+          <div><b>API integrations</b><span>Exchanges &amp; platforms</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Who I help</p>
+      <h2 class="title">Built for teams shipping in crypto</h2>
+      <p class="lede">If your product depends on an exchange API, a bot that must not die overnight, or automation your community relies on — that's my corner.</p>
+      <div class="who">
+        <div class="card"><span class="num">01</span><h3>Token &amp; Web3 projects</h3><p>Launch and post-listing technical support, community automation, and the infrastructure behind the announcement.</p></div>
+        <div class="card"><span class="num">02</span><h3>Trading groups &amp; signal communities</h3><p>Signal templates, scanner and alert bots, access automation — and bots that survive volatile nights.</p></div>
+        <div class="card"><span class="num">03</span><h3>Web3 agencies</h3><p>A white-label technical partner you can put behind your clients' launches, under your brand.</p></div>
+        <div class="card"><span class="num">04</span><h3>Exchanges, DEXs &amp; platforms</h3><p>API integrations, data pipelines and reliability work for small exchanges and crypto platforms.</p></div>
+        <div class="card"><span class="num">05</span><h3>DeFi &amp; data startups</h3><p>Rate and data pipelines with outlier checks, uptime monitoring and alerts when the numbers move.</p></div>
+        <div class="card"><span class="num">06</span><h3>African fintech &amp; payments</h3><p>Stablecoin funding flows, balance replenishment, reconciliation and transaction alerting.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2 class="title">What I can build for you</h2>
+      <div class="svc-list">
+        <a class="svc-row" href="#/services"><span class="num">/ 01</span><span><h3>Trading bots &amp; reliability hardening</h3><p>Reconnect logic, rate-limit handling, monitoring and alerts — so the bot survives the night.</p></span><span class="go">Details →</span></a>
+        <a class="svc-row" href="#/services"><span class="num">/ 02</span><span><h3>Server infrastructure &amp; deployment</h3><p>Proper servers for bots: auto-restart, process management, logging and uptime checks.</p></span><span class="go">Details →</span></a>
+        <a class="svc-row" href="#/services"><span class="num">/ 03</span><span><h3>Exchange &amp; platform API integrations</h3><p>Connecting your product to exchanges and platforms, cleanly and defensively.</p></span><span class="go">Details →</span></a>
+        <a class="svc-row" href="#/services"><span class="num">/ 04</span><span><h3>Automation bots</h3><p>Community onboarding and access, signal templates, scanners, alert bots and data pipelines.</p></span><span class="go">Details →</span></a>
+        <a class="svc-row" href="#/services"><span class="num">/ 05</span><span><h3>Launch &amp; post-listing support</h3><p>The technical side of going live — and staying live after the listing announcement.</p></span><span class="go">Details →</span></a>
+        <a class="svc-row" href="#/services"><span class="num">/ 06</span><span><h3>White-label technical partner</h3><p>Referral and white-label technical delivery for Web3 launch and marketing agencies.</p></span><span class="go">Details →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The 3AM test</p>
+        <h2>Your trading bot doesn't fail when you test it. <span class="hl">It fails at 3AM.</span></h2>
+        <p class="lede">Most bots work fine in testing. Production is where dropped connections, rate limits and duplicate orders show up — usually while you're asleep. I wrote up the five checks that separate a demo from a system.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#/checklist">Read the checklist <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <ul class="check-mini">
+        <li><span class="n">01</span><div>Reconnect with backoff<span>Connections drop. Recovery should be automatic.</span></div></li>
+        <li><span class="n">02</span><div>Rate-limit handling<span>Before the exchange bans your IP.</span></div></li>
+        <li><span class="n">03</span><div>Idempotent orders<span>Retries must never double-place.</span></div></li>
+        <li><span class="n">04</span><div>Heartbeat + alerts<span>Know it's down before your users do.</span></div></li>
+        <li><span class="n">05</span><div>A proper server<span>Auto-restart, not a laptop on a desk.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">How we start</p>
+      <h2 class="title">Small first. No big leap of faith.</h2>
+      <p class="lede">I prefer to start with a small, defined piece of work — so you can judge the quality before committing to anything larger.</p>
+      <div class="steps">
+        <div class="step"><div class="big">1</div><h3>Tell me the problem</h3><p>A short message on Telegram or X is enough: what you're building and where it's stuck.</p></div>
+        <div class="step"><div class="big">2</div><h3>Get a short outline</h3><p>I'll send a clear outline of how I'd approach it — scope, steps, and what you'd get.</p></div>
+        <div class="step"><div class="big">3</div><h3>Ship a defined piece</h3><p>We start small and concrete. If it works well, we build from there.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Find me</p>
+      <h2 class="title">One builder, same name everywhere</h2>
+      <div class="links-strip">
+        <a class="link-card" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener"><span class="ic">T</span><span><b>Telegram</b><span>@samuelmorenikej</span></span><span class="go">→</span></a>
+        <a class="link-card" href="https://x.com/samuelmorenikej" target="_blank" rel="noopener"><span class="ic">X</span><span><b>X</b><span>@samuelmorenikej</span></span><span class="go">→</span></a>
+        <a class="link-card" href="https://www.linkedin.com/in/samuel-morenikeji-bb28b1114" target="_blank" rel="noopener"><span class="ic">in</span><span><b>LinkedIn</b><span>Samuel Morenikeji</span></span><span class="go">→</span></a>
+        <a class="link-card" href="https://web.facebook.com/profile.php?id=61567866081593" target="_blank" rel="noopener"><span class="ic">f</span><span><b>Facebook</b><span>Samuel Morenikeji</span></span><span class="go">→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<div class="page" id="page-services">
+  <div class="wrap page-hero">
+    <p class="crumb"><a href="#/home">Home</a> / Services</p>
+    <p class="eyebrow">Services</p>
+    <h1>Technical work for crypto teams</h1>
+    <p class="lede">Six ways I can help — each one can start as a small, defined piece of work. Tell me where it hurts and I'll send a short outline of how I'd approach it.</p>
+    <div class="btn-row"><a class="btn primary" href="#/contact">Discuss a project <span class="arrow">→</span></a></div>
+  </div>
+
+  <section style="padding-top:36px">
+    <div class="wrap">
+
+      <article class="svc-detail">
+        <div><span class="tag">Bots</span><h2>Trading bot builds &amp; reliability hardening</h2>
+        <p class="for"><b>Good for:</b> traders, trading groups and teams whose bot works in testing but misbehaves live.</p></div>
+        <div>
+          <p style="color:var(--muted)">New bot builds, and hardening for bots that already exist. The focus is the unglamorous layer that decides whether a strategy survives contact with a real exchange at 3AM.</p>
+          <ul class="ticks">
+            <li><b>Reconnect logic</b> with backoff, so dropped websockets recover on their own</li>
+            <li><b>Rate-limit handling</b> that respects exchange limits before an IP ban</li>
+            <li><b>Idempotent order placement</b> — retries never double-place an order</li>
+            <li><b>Monitoring &amp; alerting</b> — heartbeat checks that tell you before your users notice</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-detail">
+        <div><span class="tag">Infrastructure</span><h2>Server infrastructure &amp; deployment</h2>
+        <p class="for"><b>Good for:</b> anyone running a bot or service on a laptop, a home PC, or a server nobody is watching.</p></div>
+        <div>
+          <p style="color:var(--muted)">A proper home for your bots and services: deployed, supervised, logged and restarted automatically when something crashes.</p>
+          <ul class="ticks">
+            <li><b>Server setup &amp; deployment</b> for bots and backend services</li>
+            <li><b>Auto-restart &amp; process management</b> so crashes don't become outages</li>
+            <li><b>Logging</b> you can actually debug from after an incident</li>
+            <li><b>Uptime monitoring</b> with alerts to Telegram or your channel of choice</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-detail">
+        <div><span class="tag">Integrations</span><h2>Exchange &amp; platform API integrations</h2>
+        <p class="for"><b>Good for:</b> platforms, fintechs and products that need exchange data or trading wired in reliably.</p></div>
+        <div>
+          <p style="color:var(--muted)">Integrations built defensively: assuming the API will throttle, time out and occasionally lie — and handling all three.</p>
+          <ul class="ticks">
+            <li><b>Exchange API integrations</b> — market data, account and trading endpoints</li>
+            <li><b>Stablecoin funding &amp; balance flows</b> for payment and card products</li>
+            <li><b>Reconciliation</b> between your records and the platform's</li>
+            <li><b>Transaction alerting</b> so movements are visible as they happen</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-detail">
+        <div><span class="tag">Automation</span><h2>Automation bots &amp; data pipelines</h2>
+        <p class="for"><b>Good for:</b> communities, signal groups, and data products that run on manual effort today.</p></div>
+        <div>
+          <p style="color:var(--muted)">The bots that quietly run a community or a data product: onboarding, access, signals, scanners and pipelines.</p>
+          <ul class="ticks">
+            <li><b>Community onboarding &amp; access</b> automation for groups and channels</li>
+            <li><b>Signal templates</b> and structured posting for trading communities</li>
+            <li><b>Scanner &amp; alert bots</b> — price, rate and on-chain moves, delivered as they happen</li>
+            <li><b>Rate &amp; data pipelines</b> with multi-source ingestion, outlier checks and uptime monitoring</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-detail">
+        <div><span class="tag">Launches</span><h2>Launch &amp; post-listing technical support</h2>
+        <p class="for"><b>Good for:</b> early-stage token and Web3 teams approaching a launch or a listing.</p></div>
+        <div>
+          <p style="color:var(--muted)">Launch day is a technical event as much as a marketing one. I help teams get the systems behind the announcement ready — and keep them running after it.</p>
+          <ul class="ticks">
+            <li><b>Pre-launch technical readiness</b> — bots, servers and integrations checked before the spotlight</li>
+            <li><b>Community automation</b> ready for the influx a listing brings</li>
+            <li><b>Monitoring &amp; alerting</b> through the volatile first days</li>
+            <li><b>Post-listing fixes</b> — the small defined pieces that keep momentum</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-detail" style="border-bottom:none">
+        <div><span class="tag">Partnership</span><h2>White-label / referral technical partner</h2>
+        <p class="for"><b>Good for:</b> Web3 launch and marketing agencies whose clients keep asking for technical work.</p></div>
+        <div>
+          <p style="color:var(--muted)">You bring the client relationship; I bring the technical delivery — under your brand, or as a referred specialist, whichever fits.</p>
+          <ul class="ticks">
+            <li><b>White-label delivery</b> of bots, infrastructure and integrations</li>
+            <li><b>Referral arrangements</b> when a direct introduction suits better</li>
+            <li><b>Technical scoping help</b> when a client brief needs a builder's eye</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Engagement style</p>
+        <h2 style="font-size:clamp(30px,4.4vw,44px)">Start small, defined, low-risk.</h2>
+        <p class="lede">No retainer pitch, no vague scope. We pick one concrete piece, I outline exactly how I'd do it, and you judge the work before anything bigger.</p>
+      </div>
+      <div>
+        <div class="btn-row" style="margin-top:6px">
+          <a class="btn primary" href="#/contact">Tell me what you need <span class="arrow">→</span></a>
+          <a class="btn on-dark" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Telegram @samuelmorenikej</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="page" id="page-about">
+  <div class="wrap page-hero">
+    <p class="crumb"><a href="#/home">Home</a> / About</p>
+    <p class="eyebrow">About</p>
+    <h1>The builder behind the bots</h1>
+  </div>
+
+  <section style="padding-top:36px">
+    <div class="wrap split">
+      <div>
+        <p class="lede" style="color:var(--ink)">I'm Samuel Morenikeji, a crypto technical builder based in Lagos, Nigeria, associated with CoinGecko.</p>
+        <p style="color:var(--muted);margin-top:20px">My work sits on the technical side of crypto: trading bots, the servers they run on, and the API integrations that connect products to exchanges and platforms. Helping crypto teams launch and automate is the short version — the longer one is that I care about the reliability layer most people skip: reconnects, rate limits, monitoring, alerts, and systems that recover on their own.</p>
+        <p style="color:var(--muted);margin-top:16px">That focus comes from a simple observation I share with every trader and team I meet: <b style="color:var(--ink)">your trading bot doesn't fail when you test it — it fails at 3AM.</b> The gap between a demo and a dependable system is exactly where I work.</p>
+        <p style="color:var(--muted);margin-top:16px">I work with early-stage token and Web3 projects, trading groups and signal communities, Web3 agencies, small exchanges and platforms, DeFi and data startups, and African fintech teams — starting, wherever possible, with a small defined piece of work so there's no risk in finding out whether we're a fit.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#/contact">Work with me <span class="arrow">→</span></a>
+          <a class="btn ghost" href="#/checklist">Read the 3AM checklist</a>
+        </div>
+      </div>
+      <div class="profile-card">
+        <p class="mono">Profile</p>
+        <h2>Samuel Morenikeji</h2>
+        <p class="role">Crypto Technical Builder — Trading Bots, Server Infrastructure &amp; API Integrations</p>
+        <dl class="profile-rows">
+          <div><dt>Based in</dt><dd>Lagos, Nigeria</dd></div>
+          <div><dt>Associated with</dt><dd>CoinGecko</dd></div>
+          <div><dt>Focus</dt><dd>Bots · Servers · APIs</dd></div>
+          <div><dt>Works with</dt><dd>Crypto teams worldwide</dd></div>
+          <div><dt>First step</dt><dd>A small, defined piece</dd></div>
+        </dl>
+        <div class="btn-row">
+          <a class="btn on-dark" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn on-dark" href="https://x.com/samuelmorenikej" target="_blank" rel="noopener">X</a>
+          <a class="btn on-dark" href="https://www.linkedin.com/in/samuel-morenikeji-bb28b1114" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">How I work</p>
+      <h2 class="title">Four working principles</h2>
+      <div class="principles">
+        <div class="card"><span class="num">01</span><h3>Reliability is the feature</h3><p>A strategy is only as good as the system running it at 3AM. Reconnects, rate limits, idempotent orders and alerts are not extras — they're the product.</p></div>
+        <div class="card"><span class="num">02</span><h3>Small first, then scale</h3><p>Start with one defined piece of work. It keeps risk low for you and lets the quality of the work make the case for more.</p></div>
+        <div class="card"><span class="num">03</span><h3>Outlines before commitments</h3><p>Happy to send a short outline of how I'd approach your problem, so you can see the thinking before deciding anything.</p></div>
+        <div class="card"><span class="num">04</span><h3>Help first in public</h3><p>In builder and trader communities I answer technical questions and share what works — the 3AM checklist on this site is that habit, written down.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Find me</p>
+      <h2 class="title">Same name, every platform</h2>
+      <p class="lede">X, Telegram, LinkedIn and Facebook all carry the same positioning — so whichever door you knock on, you get the same builder.</p>
+      <div class="links-strip">
+        <a class="link-card" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener"><span class="ic">T</span><span><b>Telegram</b><span>@samuelmorenikej</span></span><span class="go">→</span></a>
+        <a class="link-card" href="https://x.com/samuelmorenikej" target="_blank" rel="noopener"><span class="ic">X</span><span><b>X</b><span>@samuelmorenikej</span></span><span class="go">→</span></a>
+        <a class="link-card" href="https://www.linkedin.com/in/samuel-morenikeji-bb28b1114" target="_blank" rel="noopener"><span class="ic">in</span><span><b>LinkedIn</b><span>Samuel Morenikeji</span></span><span class="go">→</span></a>
+        <a class="link-card" href="https://web.facebook.com/profile.php?id=61567866081593" target="_blank" rel="noopener"><span class="ic">f</span><span><b>Facebook</b><span>Samuel Morenikeji</span></span><span class="go">→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CHECKLIST ================= -->
+<div class="page" id="page-checklist">
+  <div class="wrap page-hero">
+    <p class="crumb"><a href="#/home">Home</a> / 3AM Checklist</p>
+    <p class="eyebrow">Insights · Reliability</p>
+    <h1>Your bot fails at 3AM. Here's the checklist.</h1>
+    <p class="lede">Your trading bot doesn't fail when you test it. It fails at 3AM — when a connection drops, a rate limit bites, or a retry places the same order twice. These are the five checks I run through with traders and teams. Tap each one for the detail.</p>
+    <div class="btn-row">
+      <button class="btn ghost" id="copyChecklist" type="button">Copy the checklist</button>
+      <a class="btn primary" href="#/contact">Get yours hardened <span class="arrow">→</span></a>
+    </div>
+    <p class="copied" id="copyChecklistMsg" role="status"></p>
+  </div>
+
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <div class="check-item open">
+        <button type="button" aria-expanded="true"><span class="n">01</span><h3>Reconnect with backoff</h3><span class="chev">+</span></button>
+        <div class="body">
+          <p>Exchange websockets drop — networks blip, servers restart, connections age out. A bot that treats a dropped connection as the end of the world will sit idle through the exact move it was built to catch.</p>
+          <div class="fix"><b>The fix:</b> automatic reconnection with exponential backoff, state resync on reconnect, and a log entry every time it happens — so silent gaps become visible events.</div>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <button type="button" aria-expanded="false"><span class="n">02</span><h3>Rate-limit handling, before the IP ban</h3><span class="chev">+</span></button>
+        <div class="body">
+          <p>Every exchange enforces request limits, and the penalty escalates: warnings, throttling, then an IP ban that can lock your bot out entirely. Bots usually discover limits by crashing into them during volatility — precisely when they most need to trade.</p>
+          <div class="fix"><b>The fix:</b> track your own request budget, read the exchange's limit headers, queue and pace requests, and back off gracefully on a 429 instead of retrying harder.</div>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <button type="button" aria-expanded="false"><span class="n">03</span><h3>Idempotent orders</h3><span class="chev">+</span></button>
+        <div class="body">
+          <p>A request times out. Did the order land or not? A naive bot retries — and now you've bought twice. Ambiguity is normal in distributed systems; double positions shouldn't be.</p>
+          <div class="fix"><b>The fix:</b> client order IDs on every placement, so a retry is recognised as the same order, plus a check of open orders before re-placing anything after a timeout.</div>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <button type="button" aria-expanded="false"><span class="n">04</span><h3>Heartbeat + alerts</h3><span class="chev">+</span></button>
+        <div class="body">
+          <p>The worst failure is the silent one: the process died hours ago and nobody knows. If your first sign of trouble is checking your balance in the morning, monitoring is missing.</p>
+          <div class="fix"><b>The fix:</b> a heartbeat the system emits on a schedule, watched by something outside the bot itself, with alerts to Telegram the moment a beat is missed — or an error rate spikes.</div>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <button type="button" aria-expanded="false"><span class="n">05</span><h3>A proper server, with auto-restart</h3><span class="chev">+</span></button>
+        <div class="body">
+          <p>A laptop that sleeps, a home connection that drops, an OS update that reboots at the worst moment — consumer setups fail in consumer ways. Production bots deserve production hosting.</p>
+          <div class="fix"><b>The fix:</b> a real server, a process manager that restarts the bot on crash, logs you can read afterwards, and uptime monitoring watching the whole thing.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:28px">
+        <h3 style="font-size:22px;margin-bottom:10px">How does your setup score?</h3>
+        <p style="color:var(--muted)">If two or more of these are missing, your bot is one bad night away from a story you'll tell other traders. Hardening an existing bot is exactly the kind of small, defined piece of work I like to start with.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#/contact">Talk about your bot <span class="arrow">→</span></a>
+          <a class="btn ghost" href="#/services">See bot services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page" id="page-contact">
+  <div class="wrap page-hero">
+    <p class="crumb"><a href="#/home">Home</a> / Contact</p>
+    <p class="eyebrow">Contact</p>
+    <h1>Let's build the part that has to stay up</h1>
+    <p class="lede">Fastest route: Telegram. Tell me what you're building and where it's stuck — I'll reply with a short outline of how I'd approach a first, defined piece of work.</p>
+  </div>
+
+  <section style="padding-top:36px">
+    <div class="wrap split">
+      <div>
+        <h2 class="title" style="font-size:clamp(24px,3.4vw,32px)">Draft your first message</h2>
+        <p style="color:var(--muted);margin-bottom:26px">Pick what fits, add a line of detail, then copy it into Telegram or X. No form disappears into a void — you send it yourself, from your own account.</p>
+        <div class="builder">
+          <div class="field">
+            <span class="flabel" id="lbl-who">I'm reaching out as…</span>
+            <div class="chips" role="group" aria-labelledby="lbl-who" id="whoChips">
+              <button type="button" class="chip sel" data-who="a token / Web3 project">Token / Web3 project</button>
+              <button type="button" class="chip" data-who="a trading group / signal community">Trading group</button>
+              <button type="button" class="chip" data-who="a Web3 agency">Web3 agency</button>
+              <button type="button" class="chip" data-who="an exchange / platform">Exchange / platform</button>
+              <button type="button" class="chip" data-who="a DeFi / data startup">DeFi / data startup</button>
+              <button type="button" class="chip" data-who="a fintech / payments startup">Fintech / payments</button>
+              <button type="button" class="chip" data-who="an individual trader">Individual trader</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="flabel" id="lbl-need">I need help with…</span>
+            <div class="chips" role="group" aria-labelledby="lbl-need" id="needChips">
+              <button type="button" class="chip sel" data-need="building / hardening a trading bot">Trading bot</button>
+              <button type="button" class="chip" data-need="server infrastructure / deployment">Servers</button>
+              <button type="button" class="chip" data-need="an exchange / platform API integration">API integration</button>
+              <button type="button" class="chip" data-need="an automation bot / data pipeline">Automation bot</button>
+              <button type="button" class="chip" data-need="launch / post-listing technical support">Launch support</button>
+              <button type="button" class="chip" data-need="a white-label technical partner">White-label partner</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="detailInput">One line of detail (optional)</label>
+            <input type="text" id="detailInput" maxlength="160" placeholder="e.g. Our bot drops its websocket connection overnight">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <span class="flabel">Your message</span>
+            <div class="preview" id="msgPreview" aria-live="polite"></div>
+            <div class="btn-row">
+              <button class="btn primary" type="button" id="copyMsg">Copy message</button>
+              <a class="btn ghost" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Open Telegram →</a>
+            </div>
+            <p class="copied" id="copyMsgStatus" role="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="title" style="font-size:clamp(24px,3.4vw,32px)">Or go straight there</h2>
+        <div style="display:grid;gap:14px;margin-top:6px">
+          <a class="link-card" href="https://t.me/samuelmorenikej" target="_blank" rel="noopener"><span class="ic">T</span><span><b>Telegram — fastest</b><span>@samuelmorenikej</span></span><span class="go">→</span></a>
+          <a class="link-card" href="https://x.com/samuelmorenikej" target="_blank" rel="noopener"><span class="ic">X</span><span><b>X</b><span>@samuelmorenikej</span></span><span class="go">→</span></a>
+          <a class="link-card" href="https://www.linkedin.com/in/samuel-morenikeji-bb28b1114" target="_blank" rel="noopener"><span class="ic">in</span><span><b>LinkedIn</b><span>Samuel Morenikeji</span></span><span class="go">→</span></a>
+          <a class="link-card" href="https://web.facebook.com/profile.php?id=61567866081593" target="_blank" rel="noopener"><span class="ic">f</span><span><b>Facebook</b><span>Samuel Morenikeji</span></span><span class="go">→</span></a>
+        </div>
+        <div class="card" style="margin-top:22px">
+          <h3 style="font-size:19px;margin-bottom:10px">What happens next</h3>
+          <ul class="ticks" style="margin-top:6px">
+            <li><b>You send a short message</b> — a few lines is plenty</li>
+            <li><b>I reply with a short outline</b> of how I'd approach it</li>
+            <li><b>We start with a small, defined piece</b> — no big commitment up front</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:16px;background:var(--amber-soft);border-color:transparent">
+          <p class="mono" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:600">Before you write</p>
+          <p style="margin-top:8px">Running a trading bot? Run it against the <a href="#/checklist" style="font-weight:700">3AM checklist</a> first — mentioning which checks fail makes for a very good first message.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Samuel Morenikeji</h3>
+        <p style="max-width:38ch">Crypto Technical Builder associated with CoinGecko, based in Lagos, Nigeria. Trading bots, server infrastructure &amp; API integrations — helping crypto teams launch and automate.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="#/home">Home</a></li>
+          <li><a href="#/services">Services</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/checklist">3AM Checklist</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Profiles</h3>
+        <ul>
+          <li><a href="https://t.me/samuelmorenikej" target="_blank" rel="noopener">Telegram · @samuelmorenikej</a></li>
+          <li><a href="https://x.com/samuelmorenikej" target="_blank" rel="noopener">X · @samuelmorenikej</a></li>
+          <li><a href="https://www.linkedin.com/in/samuel-morenikeji-bb28b1114" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://web.facebook.com/profile.php?id=61567866081593" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year"></span> Samuel Morenikeji</span>
+      <span>Lagos, Nigeria</span>
+      <span>Bots · Servers · APIs</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var PAGES = {
+    home:      "Samuel Morenikeji — Crypto Technical Builder",
+    services:  "Services — Samuel Morenikeji",
+    about:     "About — Samuel Morenikeji",
+    checklist: "The 3AM Checklist — Samuel Morenikeji",
+    contact:   "Contact — Samuel Morenikeji"
+  };
+  var nav = document.getElementById("mainNav");
+  var menuBtn = document.getElementById("menuBtn");
+
+  function currentRoute(){
+    var h = (location.hash || "").replace(/^#\/?/, "").split("/")[0].split("?")[0];
+    return PAGES.hasOwnProperty(h) ? h : "home";
+  }
+  function render(){
+    var route = currentRoute();
+    Object.keys(PAGES).forEach(function(key){
+      var page = document.getElementById("page-" + key);
+      if (page) page.classList.toggle("active", key === route);
+    });
+    document.querySelectorAll("[data-nav]").forEach(function(a){
+      var on = a.getAttribute("data-nav") === route;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.title = PAGES[route];
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", render);
+  render();
+
+  menuBtn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* checklist accordions */
+  document.querySelectorAll(".check-item > button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  function copyText(text, statusEl, okMsg){
+    function done(){ statusEl.textContent = okMsg; setTimeout(function(){ statusEl.textContent = ""; }, 3500); }
+    function fail(){ statusEl.textContent = "Copy didn't work here — select the text and copy it manually."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      }catch(e){ fail(); }
+    }
+  }
+
+  var copyBtn = document.getElementById("copyChecklist");
+  if (copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var text = [
+        "Your trading bot doesn't fail when you test it. It fails at 3AM.",
+        "The 5-point reliability checklist — Samuel Morenikeji",
+        "",
+        "1. Reconnect with backoff — dropped connections recover automatically, with state resync.",
+        "2. Rate-limit handling — track your request budget before the exchange bans your IP.",
+        "3. Idempotent orders — client order IDs so retries never double-place.",
+        "4. Heartbeat + alerts — know it's down before your users do.",
+        "5. A proper server — auto-restart and monitoring, not a laptop on a desk.",
+        "",
+        "Telegram: @samuelmorenikej · X: @samuelmorenikej"
+      ].join("\n");
+      copyText(text, document.getElementById("copyChecklistMsg"), "Checklist copied — paste it anywhere.");
+    });
+  }
+
+  /* message builder */
+  var who = "a token / Web3 project";
+  var need = "building / hardening a trading bot";
+  var detail = document.getElementById("detailInput");
+  var preview = document.getElementById("msgPreview");
+
+  function updatePreview(){
+    var d = detail.value.trim();
+    var lines = [
+      "Hi Samuel, I'm reaching out from " + who + ".",
+      "We need help with " + need + "."
+    ];
+    if (d) lines.push(d.replace(/\s+$/, "") + (/[.!?]$/.test(d) ? "" : "."));
+    lines.push("Could you send a short outline of how you'd approach a first, defined piece of work?");
+    preview.textContent = lines.join("\n");
+  }
+  function wireChips(id, attr, set){
+    var box = document.getElementById(id);
+    box.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        box.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); });
+        chip.classList.add("sel");
+        set(chip.getAttribute(attr));
+        updatePreview();
+      });
+    });
+  }
+  wireChips("whoChips", "data-who", function(v){ who = v; });
+  wireChips("needChips", "data-need", function(v){ need = v; });
+  detail.addEventListener("input", updatePreview);
+  updatePreview();
+
+  document.getElementById("copyMsg").addEventListener("click", function(){
+    copyText(preview.textContent, document.getElementById("copyMsgStatus"),
+      "Message copied — paste it into Telegram or X.");
+  });
+})();
+</script>
+</body>
+</html>
